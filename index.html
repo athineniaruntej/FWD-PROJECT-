@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FOLIO — Book Dashboard | Discover 150+ Popular Books</title>
+    <meta name="description"
+        content="Explore over 150 of the world's most popular books with real covers. From classics to trending titles — discover your next great read." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ═══ NAVIGATION ═══ -->
+    <nav id="mainNav">
+        <div class="nav-left">
+            <div class="nav-logo" onclick="scrollToTop()">FO<span>LI</span>O</div>
+            <div class="nav-stats">
+                <div class="nav-stat">
+                    <div class="nav-stat-num">155+</div>
+                    <div class="nav-stat-label">Books</div>
+                </div>
+                <div class="nav-stat">
+                    <div class="nav-stat-num">16</div>
+                    <div class="nav-stat-label">Genres</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search books, authors, genres..."
+                    oninput="handleSearch()" />
+                <span class="search-shortcut">Ctrl+K</span>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="cart-btn" onclick="toggleCart()" title="Shopping Cart" id="cartBtn">
+                🛒
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode"
+                id="themeToggle"></button>
+        </div>
+    </nav>
+
+
+    <!-- ═══ FEATURED + TOP 10 ═══ -->
+    <section class="hero-featured reveal">
+        <div class="featured-main" id="featuredMain"></div>
+        <div class="top-list">
+            <h3>🏆 Top <span>10</span> Rated</h3>
+            <div id="topListItems"></div>
+        </div>
+    </section>
+
+
+    <!-- ═══ CATEGORIES ═══ -->
+    <section class="categories-section reveal">
+        <div class="categories-header">
+            <h2>Browse <span>Library</span></h2>
+            <span class="book-count-badge" id="bookCountBadge">155 books</span>
+        </div>
+        <div class="category-chips" id="categoryChips"></div>
+    </section>
+
+
+    <!-- ═══ BOOK GRID ═══ -->
+    <section class="books-section">
+        <div class="books-grid" id="booksGrid"></div>
+    </section>
+
+    <!-- ═══ LOAD MORE ═══ -->
+    <div class="load-more-container" id="loadMoreContainer">
+        <span class="book-count-badge" id="loadMoreCount"
+            style="margin-bottom:.75rem;display:inline-block"></span><br />
+        <button class="btn-load-more" onclick="loadMore()">Load More Books ↓</button>
+    </div>
+
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <div>
+            <div class="footer-brand">FO<span>LI</span>O</div>
+            <p class="footer-desc">Your destination for discovering great reads. 155+ curated popular books with real
+                covers from around the world.</p>
+        </div>
+        <div>
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="#" onclick="filterCategory('Fiction');return false">Fiction</a></li>
+                <li><a href="#" onclick="filterCategory('Sci-Fi');return false">Science Fiction</a></li>
+                <li><a href="#" onclick="filterCategory('Fantasy');return false">Fantasy</a></li>
+                <li><a href="#" onclick="filterCategory('Mystery');return false">Mystery</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Learn</h4>
+            <ul>
+                <li><a href="#" onclick="filterCategory('Non-Fiction');return false">Non-Fiction</a></li>
+                <li><a href="#" onclick="filterCategory('Science');return false">Science</a></li>
+                <li><a href="#" onclick="filterCategory('Business');return false">Business</a></li>
+                <li><a href="#" onclick="filterCategory('Self-Help');return false">Self-Help</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>More</h4>
+            <ul>
+                <li><a href="#" onclick="filterCategory('Biography');return false">Biography</a></li>
+                <li><a href="#" onclick="filterCategory('Philosophy');return false">Philosophy</a></li>
+                <li><a href="#" onclick="filterCategory('Romance');return false">Romance</a></li>
+                <li><a href="#" onclick="filterCategory('Horror');return false">Horror</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 FOLIO Book Dashboard. All rights reserved.</span>
+            <span>Covers via Open Library • Made with ♥ for readers</span>
+        </div>
+    </footer>
+
+
+    <!-- ═══ BOOK DETAIL MODAL ═══ -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" id="modal">
+            <button class="btn-modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-cover" id="modalCover"></div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+
+    <!-- ═══ CART SIDEBAR ═══ -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty" id="cartEmpty">
+                <span class="cart-empty-icon">📚</span>
+                <p>Your cart is empty</p>
+                <span class="cart-empty-sub">Browse books and add them to your cart!</span>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-summary">
+                <div class="cart-summary-row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="cart-summary-row">
+                    <span>Shipping</span>
+                    <span class="cart-free-shipping">FREE</span>
+                </div>
+                <div class="cart-summary-row cart-total-row">
+                    <span>Total</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">Proceed to Checkout →</button>
+            <button class="btn-clear-cart" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </aside>
+
+    <!-- ═══ TOAST ═══ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ═══ SCROLL TO TOP ═══ -->
+    <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()" title="Back to top">↑</button>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
